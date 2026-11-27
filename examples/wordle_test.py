@@ -71,14 +71,15 @@ class WordleTests(BaseCase):
         self.click_if_visible('button[class*="Skip-module"]', timeout=2)
         self.sleep(0.2)
         self.remove_elements('div[class*="Ad-module]')
-        self.sleep(0.2)
+        self.sleep(1)
         self.initialize_word_list()
         word = random.choice(self.word_list)
         num_attempts = 0
         success = False
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1.5)
         self.wait_for_element('button[data-key]')
-        self.sleep(1)
-        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=2)
+        self.sleep(0.5)
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1)
         for attempt in range(6):
             num_attempts += 1
             if len(self.word_list) == 0:
