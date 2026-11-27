@@ -69,14 +69,16 @@ class WordleTests(BaseCase):
         self.click_if_visible('svg[data-testid="icon-close"]', timeout=2)
         self.sleep(0.5)
         self.click_if_visible('button[class*="Skip-module"]', timeout=2)
+        self.sleep(0.1)
         self.remove_elements('div[class*="Ad-module]')
+        self.sleep(0.1)
         self.initialize_word_list()
         word = random.choice(self.word_list)
         num_attempts = 0
         success = False
         self.wait_for_element('button[data-key]')
-        self.sleep(0.7)
-        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1)
+        self.sleep(1)
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=2)
         for attempt in range(6):
             num_attempts += 1
             if len(self.word_list) == 0:
@@ -87,10 +89,10 @@ class WordleTests(BaseCase):
                 letters.append(letter)
                 button = 'button[data-key="%s"]' % letter
                 self.click(button)
-                self.sleep(0.2)
+                self.sleep(0.22)
             button = 'button[class*="oneAndAHalf"]'
             self.click(button)
-            self.sleep(0.2)
+            self.sleep(0.22)
             row = (
                 'div[class*="Board"] div[class*="Row-module"]:nth-of-type(%s) '
                 % num_attempts
@@ -106,7 +108,7 @@ class WordleTests(BaseCase):
                 break
             self.word_list.remove(word)
             self.modify_word_list(word, letter_status)
-            self.sleep(0.2)
+            self.sleep(0.22)
 
         self.save_screenshot_to_logs()
         if success:
