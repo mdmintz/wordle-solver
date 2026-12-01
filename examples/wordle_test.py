@@ -76,7 +76,9 @@ class WordleTests(BaseCase):
         num_attempts = 0
         success = False
         self.sleep(1.2)
-        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=3)
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=2)
+        self.sleep(0.2)
+        self.click_if_visible('[aria-label="Close"]', timeout=2)
         self.wait_for_element('button[data-key]')
         for attempt in range(6):
             num_attempts += 1
