@@ -76,10 +76,11 @@ class WordleTests(BaseCase):
         word = random.choice(self.word_list)
         num_attempts = 0
         success = False
+        self.sleep(0.5)
         self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1.5)
         self.wait_for_element('button[data-key]')
         self.sleep(0.5)
-        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1)
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1.5)
         for attempt in range(6):
             num_attempts += 1
             if len(self.word_list) == 0:
